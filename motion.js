@@ -14,7 +14,7 @@
   W=stage.offsetWidth;H=stage.offsetHeight;wide=W>740;end=Math.max(1,section.offsetHeight-H);
   // Fit the visible upper body between the buttons and the bottom edge.
   const free=Math.max(130,H-hero.offsetTop-hero.offsetHeight-12);
-  const portrait=Math.min(free*1.63,H*.82,W*1.40);
+  const portrait=Math.min(free*1.36,H*.73,W*1.40);
   flag.style.height=portrait+'px';
   flag.style.bottom=Math.min(0,free-portrait*.933)+'px';
   S=Math.min(wide?W*.15:W*.325,H*(wide?.264:.215));T=S*1.33;

@@ -19,7 +19,7 @@ const number=n=>n==null?'—':n.toLocaleString('vi-VN');
 const allIds=videos.map(v=>v.id);
 const params=new URLSearchParams(location.search), role=params.get('role');
 const settings={
- creator:{first:[19,2,27,21,11]},
+ creator:{first:[19,2,24,21,11]},
  koc:{first:[14,7,20,12,2],lede:'Mình làm video trải nghiệm từ bữa cơm gần trường, lần thử kính VR đến cách dùng điểm ở siêu thị. Trên Bắp PPT, mình còn trực tiếp giới thiệu các mẫu slide do mình thiết kế.',hint:'Mời bạn xem mình thử món ăn, hướng dẫn đổi điểm tích lũy, giới thiệu sản phẩm số và chia sẻ trải nghiệm tại sự kiện.'},
  vj:{first:[2,30,19,22,20],lede:'Mình tự thu giọng cho các video hướng dẫn đi sự kiện, lồng tiếng cho phim sinh viên và xuất hiện trong các video hướng dẫn PowerPoint trên Bắp PPT.',hint:'Hai video đầu có giọng mình kể và lồng tiếng. Ba video Bắp PPT cho bạn xem cách mình xuất hiện trong khung hình.'}
 };
@@ -268,6 +268,12 @@ function showPanel(type){
 function displayPhoto(el){
  label.textContent='Ảnh tư liệu';
  content.innerHTML=`<figure><img src="${$('img',el).src}" alt=""><figcaption id="modalTitle">${el.dataset.caption}</figcaption></figure>`;
+ if(el.closest('.milestones')){
+  const style=getComputedStyle($('.photo',el)),panel=document.createElement('div');
+  panel.className='awardDetail';
+  for(const key of ['--edge','--w','--x'])panel.style.setProperty(key,style.getPropertyValue(key));
+  $('img',content).replaceWith(panel)
+ }
  showPanel('zoom')
 }
 function startPlayer(v,retry=false){
