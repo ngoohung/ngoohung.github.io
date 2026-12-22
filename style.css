@@ -576,8 +576,8 @@ html.use-pointer,html.use-pointer body,html.use-pointer body *:not(iframe,video,
  .intro p{max-width:min(91%,480px)}
 }
 @media(max-height:700px){.intro{top:78px}.intro h1{margin:.12em 0 .09em}.heroLinks{margin-top:9px}}
-.sources :is(a,button){font-weight:400;color:#565e69;text-transform:none}
-.sources :is(a,button):hover{color:#303843}
+.sources button{font-weight:400;color:#565e69;text-transform:none}
+.sources button:hover{color:#303843}
 
 /* The original 2400 × 1350 Canva spread. Each panel shows only its photo. */
 .milestones{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#aebade transparent;padding:0 0 12px}
