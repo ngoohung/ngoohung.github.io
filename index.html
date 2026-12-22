@@ -1,46 +1,184 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="vi">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A Vietnamese-language source-code documentation generator built for developers">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="doc_gen_vn">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>doc_gen_vn</title>
-  <link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<title>Ngô Quang Hưng | Content Creator · KOC/KOL · VJ</title>
+<meta name="description" content="Xem video của Ngô Quang Hưng trên Bắp PPT, các trải nghiệm mình trực tiếp kể và những bộ phim mình cùng sinh viên Khoa Toán - Cơ - Tin học thực hiện.">
+<meta property="og:title" content="Ngô Quang Hưng · Portfolio video">
+<meta property="og:url" content="https://ngoohung.github.io/">
+<link rel="canonical" href="https://ngoohung.github.io/">
+<meta property="og:image" content="https://ngoohung.github.io/share.jpg">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="local.js"></script>
+<script defer src="videos.js"></script>
+<script defer src="app.js"></script>
+<script defer src="insights.js"></script>
+<script defer src="chart.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="pointer.js"></script>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+<a class="skip" href="#video">Đến thẳng thư viện video</a>
+<header>
+  <a href="#top" class="name">Ngô Hưng<b>.</b></a>
+  <nav id="menu" aria-label="Các phần trong hồ sơ">
+    <a href="#video">Video</a><a href="#ve-minh">Về mình</a><a href="#du-an">Dự án</a><a href="#hoat-dong">Hoạt động</a><a href="#thanh-tich">Thành tích</a>
+  </nav>
+  <div class="end"><a class="pill call" href="#lien-he">Liên hệ <i data-icon="diagonal"></i></a><button id="toggle" aria-label="Mở danh mục" aria-expanded="false" aria-controls="menu"><i data-icon="menu"></i></button></div>
+</header>
+<main>
+ <div class="opening" id="top">
+  <section class="stage" aria-labelledby="title">
+   <div class="wash"></div>
+   <div class="intro">
+    <div class="roles">Content Creator <span></span> KOC/KOL <span></span> VJ</div>
+    <h1 id="title">Ngô Quang <em>Hưng</em></h1>
+    <p id="lede">Từ những video hướng dẫn làm slide, mình đã đưa Bắp PPT đến mốc 129.500 người theo dõi. Ngoài giờ học, mình quay vlog đi sự kiện và làm phim cùng các bạn trong khoa.</p>
+    <div class="heroLinks"><a class="pill" href="#video"><i data-icon="play"></i>Xem 31 video</a><a class="plain" href="#ve-minh">Tìm hiểu về mình <i data-icon="down"></i></a></div>
+   </div>
+   <div id="ribbon"></div>
+   <img class="flag" src="photos/cover1050.webp" alt="Hưng mặc áo trắng, giơ cao lá cờ Việt Nam" fetchpriority="high">
+   <div class="next" aria-hidden="true"><span>Video</span> <em>của mình</em></div>
+   <a href="#video" class="scrolldown" aria-label="Bỏ qua hiệu ứng và đến thư viện video"><i data-icon="down"></i></a>
+  </section>
+ </div>
+ <section id="video" class="gallery ink">
+  <div class="wrap">
+   <div class="shelfhead">
+    <div><p class="over">TikTok / Facebook / YouTube</p><h2>Thư viện <em>video</em><sup>31</sup></h2></div>
+    <p id="hint">Mình thường chia sẻ mẹo công nghệ và kinh nghiệm đi các sự kiện lớn như Triển lãm Quốc phòng hay concert quốc gia “Lời thề non sông”. Ở trường, mình cùng các bạn quay và dựng video recap cho các sự kiện của khoa.</p>
+   </div>
+   <div class="tools">
+    <div class="tabs" role="group" aria-label="Chọn nhóm video"></div>
+    <div class="picker compact"></div>
+    <div class="picker sort"></div>
+   </div>
+   <div class="sr" id="notice" aria-live="polite"></div>
+   <div id="grid" class="cards"></div>
+   <div class="gridFoot"><small id="metricNote"></small><button class="pill light" id="more"></button></div>
+  </div>
+ </section>
+ <section id="ve-minh" class="wrap bio space">
+  <figure class="bioPic" data-reveal><img loading="lazy" width="787" height="1181" src="photos/profile1050.webp" alt="Chân dung Ngô Quang Hưng trên bậc thềm"><figcaption>Ngô Quang Hưng · Hà Nội</figcaption></figure>
+  <div class="measure" data-reveal>
+   <p class="over">Về mình</p>
+   <h2>Từ một bài <em>trình chiếu</em> đến một kênh TikTok</h2>
+   <p>Mình là sinh viên năm cuối ngành Khoa học Máy tính và Thông tin, Khoa Toán - Cơ - Tin học, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội.</p>
+   <p>Mình bắt đầu quay video vì thích mày mò trên PowerPoint. Mỗi khi tìm ra một phím tắt hay làm được trò chơi ngay trên slide, mình lại muốn quay màn hình để chỉ cho các bạn cách làm.</p>
+   <p>Rồi mình bắt đầu đưa cả những chuyến đi, bữa trưa quanh trường và buổi concert lên video. Mình thường quay bằng điện thoại, dựng trên CapCut và dùng Canva, PowerPoint để làm phần hình ảnh.</p>
+   <p>Hiện mình muốn làm Content Creator và thử sức với các công việc KOC/KOL, VJ, nhất là những dự án cho mình được trực tiếp trải nghiệm và kể lại trước máy quay.</p>
+   <a class="plain" href="#lien-he">Trao đổi công việc <i data-icon="diagonal"></i></a>
+  </div>
+ </section>
+ <div class="work" id="du-an">
+  <div class="wrap">
+   <div class="headline" data-reveal><p class="over">Dự án cá nhân và đội nhóm</p><h2>Những dự án <em>mình đã làm</em></h2></div>
+   <article class="project" id="bap">
+    <div class="duo">
+     <div class="measure" data-reveal>
+      <p class="over">01 / Hướng dẫn thiết kế</p><h3>Bắp PPT</h3>
+      <p>Trong ba năm phát triển Bắp PPT, mình chia sẻ cách dùng PowerPoint và Canva cho những người cần tự làm bài thuyết trình, trò chơi hoặc slide sự kiện.</p>
+      <p>Mình quay lại từng bước tạo slide bằng Claude, từ lúc mô tả ý tưởng đến khi mở bài trình chiếu HTML ngay trên trình duyệt. Với mẫu quay số trúng thưởng, mình quay cả lúc các con số đang chạy để người tổ chức hình dung được phần bốc thăm trên sân khấu.</p>
+      <div class="stats"><div><b>129,5K</b>người theo dõi</div><div><b>2 triệu</b>lượt thích</div><div><b>3,5 triệu</b>lượt xem cao nhất</div></div>
+      <small>Hơn 100 video vượt 100.000 lượt xem. Các mốc được ghi lại trong hồ sơ năm 2026.</small>
+      <div class="out"><a href="https://www.tiktok.com/@bap.ppt">@bap.ppt</a><a href="https://bapppt.com/">Kho mẫu Bắp PPT</a></div>
+     </div>
+     <div class="showcase" data-reveal><div data-photo="17" data-caption="Kênh TikTok Bắp PPT trong hồ sơ 2026" class="phone"></div><div class="sample" data-videos="21"></div></div>
+    </div>
+    <div data-videos="19,20,22" class="cards row3"></div>
+   </article>
+   <article class="project" id="concert">
+    <div class="duo">
+     <div class="measure" data-reveal>
+      <p class="over">02 / TikTok cá nhân</p><h3>Mình đi sự kiện và làm video thế nào?</h3>
+      <p>Trên <a href="https://www.tiktok.com/@ngoo_hung">@ngoo_hung</a>, mình chia sẻ những điều mình ước có người chỉ cho trước khi đi. Chẳng hạn, sau lần cả nhà đi bộ gần 2 km mới đến cổng Triển lãm Quốc phòng năm 2024, mình tự thu giọng kể lại những điều nên biết trước khi đi.</p>
+      <p>Với concert <i>Lời thề non sông</i>, câu hỏi của mình thay đổi theo từng ngày. Ban đầu là săn vé thế nào, đổi vé ở đâu, đến sân thì vào cổng ra sao. Khi đứng trên khán đài, mình lại muốn quay sao cho rõ sân khấu và giữ được cảm xúc lúc lá cờ lớn được chuyền qua tay khán giả.</p>
+     </div>
+     <div class="showcase personal" data-reveal><div data-photo="28" data-caption="Kênh TikTok cá nhân @ngoo_hung · 22/12/2026" class="phone"></div><div class="sample" data-videos="2"></div></div>
+    </div>
+    <div class="rowTitle"><h4>Trước, trong và sau concert <em>Lời thề non sông</em></h4><div class="railControls"></div></div>
+    <div class="cards rail" data-videos="8,5,6,10,4,11" role="region" aria-label="Sáu video concert"></div>
+   </article>
+   <article class="project" id="phim">
+    <div class="duo">
+     <div class="measure" data-reveal>
+      <p class="over">03 / Truyền thông sinh viên</p><h3>Ban Video của khoa</h3>
+      <p>Với vai trò <strong>Trưởng Ban Video Liên chi Đoàn - Liên chi Hội Khoa Toán - Cơ - Tin học</strong>, mình phân công người quay, người dựng và phối hợp với các ban để đưa tin về hoạt động của khoa. Mình cũng tham gia quản trị fanpage.</p>
+      <p>Lúc quay TikTok, tụi mình kể những chuyện rất đời thường như đi ăn gì gần trường hay chọn thang máy nào. Với phim tổng kết, phần việc của mình có khi bắt đầu từ việc gom tư liệu của cả hai năm, viết lời dẫn, tự thu giọng rồi mới dựng thành phim.</p>
+      <div class="out"><a href="https://www.tiktok.com/@sinhvien.mim.hus.vnu">TikTok sinh viên</a><a href="https://www.facebook.com/LCDLCHKhoaToanCoTinhoc">Fanpage của khoa</a></div>
+     </div>
+     <div data-reveal class="collage"><div data-photo="47" data-caption="Cùng các bạn trong khoa chuẩn bị cho hoạt động sinh viên"></div><div data-photo="40" data-caption="TikTok sinh viên Khoa Toán - Cơ - Tin học · 22/12/2026" class="phone"></div></div>
+    </div>
+    <section id="insights" aria-labelledby="insightTitle">
+     <div class="chartTop"><div><p class="over">Facebook · LCĐ - LCH Khoa Toán - Cơ - Tin học</p><h4 id="insightTitle">Hoạt động của <em>fanpage</em></h4></div>
+      <div id="years" role="group" aria-label="Khoảng thời gian"></div>
+     </div>
+     <p id="scope"></p>
+     <div id="series" role="group" aria-label="Chỉ số trên biểu đồ"></div>
+     <div class="readout"><strong id="period"></strong><span id="reading" aria-live="polite"></span><button id="monthly" hidden>← Xem theo tháng</button></div>
+     <div id="plot" role="group" aria-label="Biểu đồ cột"></div>
+     <div class="chartBottom"><small id="guide"></small><button id="tableBtn" aria-expanded="false" aria-controls="dataTable">Xem bảng số liệu</button></div>
+     <div id="dataTable" hidden></div>
+     <p class="chartNote">Số liệu chung của nhóm truyền thông, tính theo lượt phát sinh trong khoảng thời gian đã chọn. Tháng 12/2026 có dữ liệu đến ngày 22/12.</p>
+    </section>
+    <div class="rowTitle"><h4>Từ video ngắn đến phim sinh viên</h4><div class="railControls"></div></div>
+    <div class="cards rail" data-videos="14,15,16,17,18,29,30,27,25,26,23" role="region" aria-label="Các video cùng khoa"></div>
+   </article>
+   <article class="project" id="capcut">
+    <div class="duo">
+     <div class="measure" data-reveal>
+      <p class="over">04 / Thiết kế mẫu dựng</p><h3>Mẫu video CapCut</h3>
+      <p>Với những bạn cần làm video mở đầu cho buổi thuyết trình hay đại hội, việc tự canh từng đoạn chuyển cảnh có thể mất rất nhiều thời gian. Mình dựng sẵn phần chuyển động và bố cục trên CapCut để các bạn thay nội dung của mình vào.</p>
+      <p>Mình cũng làm mẫu video 20 giây chào đón tân sinh viên Khoa Toán - Cơ - Tin học. Tài khoản <strong>@capcutngohung</strong> đạt mốc 1.200 người theo dõi theo ảnh chụp trong hồ sơ 2026.</p>
+     </div>
+     <div class="showcase cap" data-reveal><div class="phone" data-photo="33" data-caption="Trang mẫu CapCut của Hưng"></div><div data-photo="36" data-caption="Mẫu CapCut chào đón tân sinh viên Khoa Toán - Cơ - Tin học" class="pair phone"></div></div>
+    </div>
+   </article>
+  </div>
+ </div>
+ <section id="hoat-dong" class="space wrap">
+  <div class="headline" data-reveal><p class="over">Hoạt động sinh viên và cộng đồng</p><h2>Khi mình <em>không cầm máy</em></h2></div>
+  <div class="activities">
+   <article data-reveal><div data-photo="42" data-caption="Cùng các bạn trong Liên chi Hội Sinh viên của khoa"></div><h4>Tổ chức hoạt động sinh viên</h4><p>Là Ủy viên Ban Chấp hành Liên chi Hội Sinh viên khoa, mình phối hợp với các cộng tác viên tổ chức chương trình của khoa và trường, từ lúc chia đầu việc đến khi đón các bạn tham dự.</p></article>
+   <article data-reveal><div data-photo="56" data-caption="Sinh hoạt cùng Câu lạc bộ Toán - Tin HAMIC"></div><h4>Câu lạc bộ Toán - Tin HAMIC</h4><p>Ở HAMIC, mình cùng các anh chị và các bạn trao đổi cách giải bài lập trình, học thêm kiến thức Toán - Tin và tham gia các cuộc thi với sinh viên những trường khác.</p></article>
+   <article data-reveal><div data-photo="66" data-caption="Hưng trong màu áo tình nguyện"></div><h4>Mùa hè xanh 2024</h4><p>Mình cùng đội tình nguyện tham gia thắp sáng đường quê và tổ chức lớp giúp các em nhỏ vùng cao làm quen với máy tính và tiếng Anh.</p></article>
+   <article data-reveal><div data-photo="62" data-caption="Một hoạt động giới thiệu Toán học qua trò chơi"></div><h4>Ngày hội Toán học mở</h4><p>Mình tham gia tổ chức các gian trò chơi. Thay vì bắt đầu bằng công thức, tụi mình đưa cho các bạn học sinh một thử thách để cùng tìm cách giải.</p></article>
+   <article data-reveal><div data-photo="63" data-caption="Đội hình tư vấn tuyển sinh của trường"></div><h4>Tư vấn tuyển sinh</h4><p>Mình chia sẻ trải nghiệm học ở khoa với các bạn đang chọn ngành. Những câu hỏi ở gian tư vấn cũng là chủ đề tụi mình đưa lên kênh TikTok sinh viên.</p></article>
+   <article data-reveal class="tuong"><div class="typeposter" aria-hidden="true">Khai <em>Tuồng</em><br>Mở <em>Tích</em></div><h4>Đại sứ truyền thông</h4><p>Tháng 12/2026, mình nhận vai trò đại sứ truyền thông cho chương trình <i>Khai Tuồng Mở Tích</i>, cùng nhóm PRimeX10 giới thiệu nghệ thuật Tuồng đến khán giả trẻ.</p></article>
+  </div>
+ </section>
+ <section id="thanh-tich" class="awards"><div class="wrap space">
+  <div class="headline" data-reveal><p class="over">Thành tích và giải thưởng</p><h2>Những dấu mốc <em>đáng nhớ</em></h2></div>
+  <div class="milestones">
+   <figure><div data-photo="73" data-caption="Giải Ba · Cuộc thi video “Thầy cô của chúng tôi” 2024"></div><figcaption><strong>Giải Ba</strong><span>Cuộc thi video “Thầy cô của chúng tôi” 2024</span></figcaption></figure>
+   <figure><div data-photo="72" data-caption="Giải Khuyến khích · Cuộc thi “Thông điệp cho thế hệ số” 2025"></div><figcaption><strong>Giải Khuyến khích</strong><span>Cuộc thi “Thông điệp cho thế hệ số” 2025</span></figcaption></figure>
+   <figure><div data-photo="71" data-caption="Giải Ba · Olympic Tin học Sinh viên Việt Nam lần thứ 32"></div><figcaption><strong>Giải Ba</strong><span>Olympic Tin học Sinh viên Việt Nam lần thứ 32</span></figcaption></figure>
+   <figure><div data-photo="74" data-caption="Sinh viên 5 tốt · Cấp Đại học Quốc gia Hà Nội, năm 2025"></div><figcaption><strong>Sinh viên 5 tốt</strong><span>Cấp Đại học Quốc gia Hà Nội, năm 2025</span></figcaption></figure>
+   <figure><div data-photo="75" data-caption="Hai lần nhận học bổng · Khuyến khích học tập của Trường Đại học Khoa học Tự nhiên"></div><figcaption><strong>Hai lần nhận học bổng</strong><span>Khuyến khích học tập của Trường Đại học Khoa học Tự nhiên</span></figcaption></figure>
+   <figure><div data-photo="76" data-caption="Học bổng BIDV · Năm học 2025 - 2026"></div><figcaption><strong>Học bổng BIDV</strong><span>Năm học 2025 - 2026</span></figcaption></figure>
+  </div>
+ </div></section>
+</main>
+<footer id="lien-he" class="ink">
+ <div class="wrap contact">
+  <div><p class="over">Liên hệ công việc</p><h2>Cùng làm <em>video nhé!</em></h2>
+  <p>Nếu bạn đang tìm người lên ý tưởng, trải nghiệm sản phẩm hoặc dẫn chuyện cho một video, mình rất muốn nghe thêm về dự án của bạn.</p>
+  <div class="mail"><a href="mailto:hungngoquangg@gmail.com">hungngoquangg@gmail.com</a><button aria-label="Sao chép email" id="copy"><i data-icon="copy"></i></button></div><span id="copied" role="status"></span>
+  <div class="out"><a href="https://www.facebook.com/fbngohung/">Facebook</a><a href="https://www.youtube.com/@hung_ngoo">YouTube</a><a href="https://www.tiktok.com/@ngoo_hung">TikTok</a></div>
+  </div>
+  <img src="photos/contact1050.webp" loading="lazy" alt="Hưng tạo hình trái tim bằng hai tay">
+ </div>
+ <div class="wrap tail"><span>Ngô Quang Hưng · Portfolio 2026</span><a href="#top">Đầu trang <i data-icon="up"></i></a></div>
+</footer>
+<dialog id="viewer" aria-labelledby="modalTitle">
+ <div class="bar"><span id="modalLabel"></span><button id="close" aria-label="Đóng" autofocus><i data-icon="close"></i></button></div>
+ <div id="content"></div>
+</dialog>
 </body>
 </html>
