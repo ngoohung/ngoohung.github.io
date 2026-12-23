@@ -366,10 +366,11 @@ dialog::backdrop{background:#030915be;backdrop-filter:blur(9px)}
  .motion [data-reveal].wait{opacity:0;translate:0 34px}
  @media(max-width:740px){.motion .opening{height:268svh}}
 }
-.tile{pointer-events:auto}
+.tile{pointer-events:auto;transition:none}
 .tile[hidden]{display:none}
 .tile img{pointer-events:none;transition:scale .45s}
-.tile:hover img,.tile:focus-visible img{scale:1.06}
+@media(hover:hover){.tile:hover img{scale:1.06}}
+.tile:focus-visible img{scale:1.06}
 .tile .metrics{position:absolute;left:0;right:0;bottom:0;justify-content:center;font-size:clamp(11px,1vw,14px);color:#fff;margin:0;gap:9px;padding:42px 2px 12px;background:linear-gradient(transparent,#000b);opacity:0;transition:opacity .2s}
 .tile .metrics svg{width:14px}
 .tile:hover .metrics,.tile:focus-visible .metrics{opacity:1}
@@ -631,26 +632,14 @@ html.use-pointer,html.use-pointer body,html.use-pointer body *:not(iframe,video,
 .milestones [data-photo="74"] .photo img{object-position:66% center;transform-origin:59% 65%;scale:1.28}
 .milestones [data-photo="75"] .photo img{object-position:87% center;transform-origin:53% 73%;scale:1.42}
 .milestones [data-photo="76"] .photo img{object-position:60% center;transform-origin:52% 54%;scale:1.36}
-/* Position the flag between the two actions on a large screen. */
-@media(min-width:741px){
- .heroLinks{display:grid;grid-template-columns:1fr 1fr;gap:min(38svh,40vw);margin-top:2.6svh}
- .heroLinks .pill{justify-self:end}
- .heroLinks .plain{justify-self:start}
-}
+/* Keep both links above the transparent portrait, including during the intro. */
+.intro{z-index:5}
+.heroLinks .plain{background:radial-gradient(ellipse 60% 48% at 45% 50%,#f6f4ef99 38%,transparent 100%);text-shadow:0 0 4px #f6f4ef,0 0 2px #f6f4ef,0 0 1px #f6f4ef}
+.heroLinks .plain svg{filter:drop-shadow(0 0 2px #f6f4ef)}
 @media(max-width:740px){
- .heroLinks{flex-direction:column;gap:1px;margin:15px auto 0 max(5vw,calc(50% - 232px));align-items:center}
- .heroLinks .plain{padding:6px 0}
- .heroLinks .pill{padding-inline:13px}
  .flag{filter:none}
- .tile{box-shadow:0 3px 9px #1113221f;will-change:transform,opacity}
+ .tile{will-change:transform,opacity;box-shadow:0 3px 9px #1113221f}
  .tile .metrics{display:none}
- .motion .opening{height:255svh}
- .next{font-size:min(9vw,7svh)}
 }
-@media(min-width:741px){.heroLinks{gap:min(50svh,50vw)}}
-@media(min-width:741px) and (max-aspect-ratio:1/1){
- .heroLinks{display:flex;flex-direction:column;gap:4px;margin:18px auto 0 10vw}
-}
-@media(max-width:740px) and (max-height:610px){.heroLinks{margin-top:8px;gap:0}.heroLinks .plain{padding:2px 0}}
 .filmHeading{margin-top:48px;max-width:950px;text-wrap:balance}
 @media(max-width:740px){.filmHeading{font-size:28px}.secondRow h5{font-size:14px}}
