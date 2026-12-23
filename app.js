@@ -14,27 +14,40 @@ function icon(id){return `<svg width="20" height="20" aria-hidden="true" viewBox
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const asset=path=>window.EMBEDDED?.[path]||path;
 const findVideo=id=>videos.find(v=>v.id===Number(id));
-const poster=v=>asset('posters/'+v.id+'.webp');
+const poster=v=>asset('posters/'+(v.posterId||v.id)+'.webp');
 const number=n=>n==null?'—':n.toLocaleString('vi-VN');
 const allIds=videos.map(v=>v.id);
 const params=new URLSearchParams(location.search), role=params.get('role');
 const settings={
- creator:{first:[19,2,24,21,11]},
+ creator:{first:[19,2,23,21,11]},
  koc:{first:[14,7,20,12,2],lede:'Mình làm video trải nghiệm từ bữa cơm gần trường, lần thử kính VR đến cách dùng điểm ở siêu thị. Trên Bắp PPT, mình còn trực tiếp giới thiệu các mẫu slide do mình thiết kế.',hint:'Mời bạn xem mình thử món ăn, hướng dẫn đổi điểm tích lũy, giới thiệu sản phẩm số và chia sẻ trải nghiệm tại sự kiện.'},
  vj:{first:[2,30,19,22,20],lede:'Mình tự thu giọng cho các video hướng dẫn đi sự kiện, lồng tiếng cho phim sinh viên và xuất hiện trong các video hướng dẫn PowerPoint trên Bắp PPT.',hint:'Hai video đầu có giọng mình kể và lồng tiếng. Ba video Bắp PPT cho bạn xem cách mình xuất hiện trong khung hình.'}
 };
 const cfg=settings[role==='kol'?'koc':['vj','koc'].includes(role)?role:'creator'];
 if(cfg.lede){$('#lede').textContent=cfg.lede;$('#hint').textContent=cfg.hint}
 const toVideos=ids=>ids.map(findVideo).filter(Boolean);
+// YouTube counters captured separately on 23 Dec 2026.
+const shorts={
+ 8:['ONxMnT6jG0A',474,2,false],
+ 6:['CTqKtK0AWa8',2700,15,true],
+ 10:['G_XsY3HSTwA',1200,6,true]
+};
+function editions(v){
+ if(v.id===23||v.id===24)return [v,findVideo(47-v.id)];
+ if(!shorts[v.id])return [v];
+ const [key,views,likes,approx]=shorts[v.id];
+ return [{...v,key,views,likes,approx,platform:'YouTube',account:'@hung_ngoo',
+  measuredAt:'2026-12-23',url:'https://youtube.com/shorts/'+key,duration:null},v]
+}
 const groups=[
  ['Nổi bật',cfg.first],['Tất cả',[...new Set([...cfg.first,7,22,12,30,20,11,27,1,15,28,...allIds])]],['Trải nghiệm',[2,7,12,14,15,13,11,8,5,6,10,4,9,28,31]],
  ['Bắp PPT',[19,20,21,22]],['Sinh viên',[1,3,9,14,15,16,17,18,23,24,25,26,27,29,30]],
- ['Giọng thật',[2,30]],['Quay và dựng phim',[29,27,30,25,26]],['YouTube',[27,29,30,31,24,25,26,28]]
+ ['Giọng thật',[2,30]],['Quay và dựng phim',[29,27,30,25,26]],['YouTube',[27,29,30,31,24,25,26,28,8,6,10]]
 ];
 const youtubeGroup=groups.findIndex(([title])=>title==='YouTube');
 let group=params.get('channel')==='youtube'?youtubeGroup:0;
 function stats(v){
- const type=v.id===23?'cảm xúc':'lượt thích';
+ const type=v.platform==='Facebook'?'cảm xúc':'lượt thích';
  return `<span class="metrics"><span title="Lượt xem">${icon('eye')}${v.approx?'≈':''}${number(v.views)}<span class="sr"> lượt xem</span></span><span title="${type}">${icon('heart')}${number(v.likes)}<span class="sr"> ${type}</span></span></span>`;
 }
 function card(v){
@@ -160,14 +173,14 @@ window.addEventListener('scroll',()=>{
 tabs.innerHTML=groups.map(([name,ids],n)=>`<button data-index="${n}" aria-pressed="false">${name} <small>${ids.length}</small></button>`).join('');
 function renderGrid(){
  groupMenu.sync(String(group));sortMenu.sync(order.value);
- const [name,ids]=groups[group],key=order.value,list=toVideos(ids);
+ const [name,ids]=groups[group],key=order.value,list=toVideos(ids).map(v=>group===youtubeGroup&&shorts[v.id]?editions(v)[0]:v);
  if(key!=='default') list.sort((a,b)=>(b[key]??-1)-(a[key]??-1));
  $$('.tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',group===n));
  grid.classList.toggle('ytGrid',group===youtubeGroup);grid.innerHTML=list.map(card).join('');
- $('#hint').textContent=group===0?spotlight:group===youtubeGroup?'Từ giải bóng đá của khoa đến chuyến đi Pù Luông, đây là tám video mình đã thực hiện hoặc tham gia sản xuất. Chọn ảnh bìa để xem, rồi bấm Video tiếp để chuyển bài.':group===5?'Video triển lãm là lời kể của mình. Trong phim tổng kết của khoa, mình viết kịch bản, tự thu giọng và dựng phim.':'Chọn ảnh bìa để xem video và đọc thêm về cách mình thực hiện. Bạn cũng có thể sắp xếp theo lượt xem hoặc lượt thích.';
+ $('#hint').textContent=group===0?spotlight:group===youtubeGroup?'Ở đây có những video mình quay cùng khoa, vlog đi Pù Luông và ba video ngắn chia sẻ kinh nghiệm đi concert Lời thề non sông.':group===5?'Video triển lãm là lời kể của mình. Trong phim tổng kết của khoa, mình viết kịch bản, tự thu giọng và dựng phim.':'Chọn ảnh bìa để xem video và đọc thêm về cách mình thực hiện. Bạn cũng có thể sắp xếp theo lượt xem hoặc lượt thích.';
  $('#notice').textContent=name+', '+list.length+' video.';
  more.innerHTML=group===1?'Thu gọn '+icon('up'):'Xem tất cả 31 video '+icon('down');
- const times=videos.map(v=>v.measuredAt).filter(Boolean).sort(),date=times.at(-1)?.split('-').reverse().join('/');
+ const times=list.map(v=>v.measuredAt).filter(Boolean).sort(),date=times.at(-1)?.split('-').reverse().join('/');
  $('#metricNote').innerHTML=icon('eye')+' Lượt xem '+icon('heart')+' Lượt thích hoặc cảm xúc trên Facebook · '+(videos.some(v=>v.views==null||v.likes==null)?'Dấu “—” là số liệu chưa có. ':'')+(times[0]===times.at(-1)?'Ghi nhận '+date:'Xem ngày ghi nhận ở từng video');
 }
 tabs.addEventListener('click',e=>{
@@ -190,8 +203,10 @@ $$('.rail').forEach(row=>{
 });
 const photoSizes={"36": ["945", "1853"], "74": ["370", "634"], "17": ["648", "1330"], "76": ["382", "688"], "75": ["373", "645"], "63": ["864", "648"], "33": ["435", "894"], "71": ["385", "692"], "47": ["540", "720"], "40": ["945", "1842"], "73": ["370", "636"], "72": ["380", "646"], "42": ["820", "461"], "62": ["771", "578"], "56": ["820", "586"], "28": ["945", "1838"], "66": ["970", "1293"]};
 $$('[data-photo]').forEach(el=>{
- const [width,height]=photoSizes[el.dataset.photo];
- el.innerHTML=`<button class="photo" aria-label="Phóng to ảnh. ${el.dataset.caption}" aria-haspopup="dialog"><img width="${width}" height="${height}" alt="${el.dataset.caption}" loading="lazy" src="${asset('photos/'+el.dataset.photo+'.webp')}"><span>${icon('zoom')}</span></button>`
+ const n=Number(el.dataset.photo)-70;
+ const [width,height]=el.closest('.milestones')?[[1420,1896],[2048,1365],[1152,2048],[1080,1620],[1080,718],[1000,1714]][n-1]:photoSizes[el.dataset.photo];
+ const file=el.closest('.milestones')?'award-'+n:el.dataset.photo;
+ el.innerHTML=`<button class="photo" aria-label="Phóng to ảnh. ${el.dataset.caption}" aria-haspopup="dialog"><img width="${width}" height="${height}" alt="${el.dataset.caption}" loading="lazy" src="${asset('photos/'+file+'.webp')}"><span>${icon('zoom')}</span></button>`
 });
 $$('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener';a.insertAdjacentHTML('beforeend',icon('diagonal'))});
 function menu(open){
@@ -268,19 +283,14 @@ function showPanel(type){
 function displayPhoto(el){
  label.textContent='Ảnh tư liệu';
  content.innerHTML=`<figure><img src="${$('img',el).src}" alt=""><figcaption id="modalTitle">${el.dataset.caption}</figcaption></figure>`;
- if(el.closest('.milestones')){
-  const style=getComputedStyle($('.photo',el)),panel=document.createElement('div');
-  panel.className='awardDetail';
-  for(const key of ['--edge','--w','--x'])panel.style.setProperty(key,style.getPropertyValue(key));
-  $('img',content).replaceWith(panel)
- }
  showPanel('zoom')
 }
 function startPlayer(v,retry=false){
  clearTimeout(timer);
  const screen=$('#screen'),status=$('#status');
  releaseYT();screen.replaceChildren();$('#retry').hidden=false;
- status.textContent='Nếu video đang tắt tiếng, hãy bấm biểu tượng loa trên trình phát.';
+ if(v.platform==='Facebook')status.textContent='Nếu Facebook yêu cầu đăng nhập, bạn có thể chọn bản YouTube.';
+ else status.textContent='Nếu video đang tắt tiếng, hãy bấm biểu tượng loa trên trình phát.';
  const videoFile=window.LOCAL_VIDEOS?.[v.id];
  if(videoFile){
   const media=document.createElement('video');
@@ -296,7 +306,7 @@ function startPlayer(v,retry=false){
  frame.src=playerURL(v,retry);
  const fail=()=>{status.textContent='Trình phát chưa phản hồi. Bạn có thể thử lại hoặc mở bài gốc.'};
  frame.onerror=()=>{if(!frame.isConnected)return;if(v.platform==='YouTube')directYT(v,'Chưa kết nối được với YouTube.',true);else fail()};screen.append(frame);
- if(v.platform==='TikTok')timer=setTimeout(fail,10000);
+ if(v.platform==='TikTok'){timer=setTimeout(fail,10000);if(shorts[v.id])status.textContent='Bản TikTok đã tắt tiếng. Chọn YouTube để nghe âm thanh.'}
  if(v.platform==='YouTube'){
   status.textContent='Bấm nút phát trong khung để xem video tại đây.';
   monitorYT(frame,v)
@@ -305,16 +315,23 @@ function startPlayer(v,retry=false){
 window.addEventListener('message',e=>{
  if(e.origin!=='https://www.tiktok.com'||e.source!==$('#screen iframe')?.contentWindow||!e.data)return;
  const data=e.data;
- if(data.type==='onPlayerReady'||data.type==='onStateChange'){clearTimeout(timer);$('#status').textContent='Bấm biểu tượng loa trên trình phát nếu bạn muốn nghe âm thanh.'}
+ if(data.type==='onPlayerReady'||data.type==='onStateChange'){clearTimeout(timer);if(shorts[activeId])return;$('#status').textContent='Bấm biểu tượng loa trên trình phát nếu bạn muốn nghe âm thanh.'}
  if(data.type==='onPlayerError'||data.type==='onError'){clearTimeout(timer);$('#status').textContent='TikTok không phát được video này trong trang. Bạn có thể mở bài gốc.'}
 });
-function view(v,historyMode){
- if(!v)return;
+function choicesFor(list,selected){
+ return '<div class="editions" role="group" aria-label="Chọn nền tảng để xem">'+list.map((item,i)=>
+  `<button data-source="${i}" aria-pressed="${i===selected}"><b>${item.platform}</b>${stats(item)}<span class="stamp">${item.measuredAt.split('-').reverse().join('/')}</span></button>`
+ ).join('')+'</div>'
+}
+function view(original,historyMode,selected=0){
+ if(!original)return;
+ const list=editions(original),source=list[selected],v={...source,id:original.id,posterId:source.id};
+ const multi=list.length>1;
  if(historyMode){
   const url=new URL(location.href);url.searchParams.set('watch',v.id);
   try{history[historyMode+'State']({watch:v.id,fromCard:historyMode==='push'||!!history.state?.fromCard},'',url)}catch{}
  }
- if(!sequence.includes(v.id))sequence=v.platform==='YouTube'?[...groups[youtubeGroup][1]]:[...allIds];
+ if(!sequence.includes(v.id))sequence=original.platform==='YouTube'?[...groups[youtubeGroup][1]]:[...allIds];
  releaseYT();activeId=v.id;
  label.textContent=[v.platform,v.account].filter(Boolean).join(' · ');
  const notes=v.roles.length?v.roles.join(' · '):v.voice;
@@ -324,14 +341,19 @@ function view(v,historyMode){
   <div class="details">
     <p class="over">${v.format}${v.duration?' / '+v.duration:''}</p>
     <h3 id="modalTitle">${v.title}</h3>
-    ${stats(v)}
-    <small>${v.approx?'Lượt xem làm tròn · Cảm xúc trên Facebook · ':''}${date?'Ghi nhận '+date:''}</small>
+    ${multi?choicesFor(list,selected):stats(v)}
+    ${multi?'':`<small>${v.approx?'Lượt xem làm tròn · Cảm xúc trên Facebook · ':''}${date?'Ghi nhận '+date:''}</small>`}
     <p>${v.summary}</p>
     ${notes?`<strong class="credit">${notes}</strong>`:''}
     <div class="sources"><a href="${v.url}" target="_blank" rel="noopener">Mở trên ${v.platform} ${icon('diagonal')}</a><button id="retry">Thử phát lại</button></div>
     <small id="status" role="status"></small>
     <div class="step"><button data-step="-1">${icon('left')} Video trước</button><button data-step="1">Video tiếp ${icon('right')}</button></div>
   </div></div>`;
+ $$('.editions button',content).forEach((btn,i)=>btn.onclick=()=>{
+  if(i===selected)return;
+  view(original,null,i);
+  $('.editions [aria-pressed=true]').focus({preventScroll:true})
+ });
  showPanel(v.portrait?'vertical':'horizontal');startPlayer(v);
  $('#retry').onclick=()=>{$('#status').textContent='';startPlayer(v,true)};
 }

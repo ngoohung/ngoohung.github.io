@@ -13,17 +13,23 @@
   animated=motion.matches;html.classList.toggle('motion',animated);
   W=stage.offsetWidth;H=stage.offsetHeight;wide=W>740;end=Math.max(1,section.offsetHeight-H);
   // Fit the visible upper body between the buttons and the bottom edge.
-  const free=Math.max(130,H-hero.offsetTop-hero.offsetHeight-12);
-  const portrait=Math.min(free*1.36,H*.73,W*1.40);
+  const buttons=hero.querySelector('.heroLinks');
+  const free=Math.max(130,H-hero.offsetTop-buttons.offsetTop+(wide?6:H<615?-12:1));
+  const portrait=Math.min(free*(wide?1.18:1.12),H*.81,W*1.56);
   flag.style.height=portrait+'px';
   flag.style.bottom=Math.min(0,free-portrait*.933)+'px';
   S=Math.min(wide?W*.15:W*.325,H*(wide?.264:.215));T=S*1.33;
-  tiles.forEach(t=>{t.style.width=S+'px';t.style.height=T+'px'});
+  tiles.forEach((t,i)=>{t.hidden=!wide&&i>=8;t.style.width=S+'px';t.style.height=T+'px'});
   prev=-1;queue()
  }
- function update(){
+ let smooth=null,stamp=0;
+ function update(time=performance.now()){
   // Land before the filters reach the centre of a phone or tablet screen.
-  tid=0;const y=Math.max(scrollY,0),p=animated?clamp(y/Math.max(1,end-.27*H)):0;
+  tid=0;const y=Math.max(scrollY,0),target=animated?clamp(y/Math.max(1,end-.27*H)):0;
+  const dt=Math.min(65,Math.max(1,time-stamp));stamp=time;
+  if(wide||smooth===null||!animated||y>=end||Math.abs(smooth-target)<.001) smooth=target;
+  else {smooth+=(target-smooth)*(1-Math.exp(-dt/46));queue()}
+  const p=smooth;
   // Adapt the name to the surface behind the floating header.
   const mid=nav.offsetHeight/2;
   const isDark=[$('#video'),$('#lien-he')].some(el=>{
@@ -41,19 +47,38 @@
   mx=lerp(mx,cursor,.15);
   if(Math.abs(mx-cursor)>.003&&p<.2)queue();
   const shift=animated?mx*(1-fly)*.067:0;
-  const opacity=1-map(p,.06,.23);
+  const opacity=1-map(p,.06,wide?.23:.18);
   hero.style.opacity=opacity;hero.style.transform=`translate3d(0,${-rise*.13*H}px,0) scale(${1-rise*.1})`;
-  flag.style.opacity=1-map(p,.02,.16);flag.style.transform=`translateX(${wide?-43:-46}%) translateY(${rise*82}%) scale(${1-rise*.3})`;
+  flag.style.opacity=1-map(p,.02,.16);flag.style.transform=`translateX(${wide?-46:-49}%) translateY(${rise*82}%) scale(${1-rise*.3})`;
   arrows.style.opacity=1-map(p,0,.085);arrows.style.pointerEvents=p>.08?'none':'auto';
   hero.inert=p>.22;ribbon.inert=p>.05;
-  next.style.opacity=map(p,.32,.43)*(1-map(p,.50,.625));
+  next.style.opacity=map(p,wide?.32:.20,wide?.43:.35)*(1-map(p,wide?.50:.56,wide?.625:.72));
   next.style.transform=`translate(-50%,-50%) scale(${.78+.22*stack+.24*swirl})`;
   wash.style.opacity=map(p,.51,.68);
   wash.style.setProperty('--depth',map(p,.74,.985));
-  gallery.style.opacity=animated&&p<.99?map(p,.81,.99):1;
+  gallery.style.opacity=animated&&p<.99?(wide?map(p,.81,.99):map(p,.79,.96)):1;
   gallery.style.pointerEvents=animated&&p<.89?'none':'';
-  const targets=$$('#grid .poster').slice(0,5).map(el=>el.getBoundingClientRect());
+  const targets=wide&&p>.78?$$('#grid .poster').slice(0,5).map(el=>el.getBoundingClientRect()):[];
   const count=tiles.length,pi=Math.PI;
+  if(!wide){
+   // Adjacent points stay in the same order throughout the orbit.
+   const enter=map(p,.01,.33),turn=map(p,.25,.86),out=map(p,.66,.88);
+   const rx=Math.min(W*.376,H*.345),ry=H*.344;
+   for(let i=0;i<8;i++){
+    const node=tiles[i],side=i<4?1:-1,k=i<4?i:7-i;
+    const a=pi/2-(i+.5)*pi/4-turn*pi*1.22;
+    const x=lerp(W*.5+side*S*(1.05+k*1.07),W*.5+Math.cos(a)*rx,enter);
+    const y0=H*(.767-.037*k);
+    const y=lerp(y0,H*.5+Math.sin(a)*ry,enter);
+    const scale=lerp(1,.64+.065*Math.sin(a),enter)*(1-.27*out);
+    const rot=lerp(side*(5+5*k),Math.cos(a)*19,enter);
+    node.style.zIndex=String(10-k);
+    node.style.opacity=String(1-out);
+    node.style.visibility=out===1?'hidden':'visible';
+    node.style.transform='translate3d('+(x-S/2)+'px,'+(y-T/2)+'px,0) rotate('+rot+'deg) scale('+scale+')'
+   }
+   return
+  }
   tiles.forEach((node,i)=>{
    const d=i-(count-1)/2,sgn=Math.sign(d),idx=Math.abs(d)-.5;
    const spread=S*(.995*idx+.52+Math.max(.42,(W*.5/S-3.42)*.83));
@@ -82,7 +107,7 @@
  }
  function queue(){if(!tid)tid=requestAnimationFrame(update)}
  window.addEventListener('scroll',queue,{passive:true});
- window.addEventListener('resize',measure);motion.addEventListener('change',measure);
+ window.addEventListener('resize',()=>{if(wide||W!==stage.offsetWidth||H!==stage.offsetHeight)measure()});motion.addEventListener('change',measure);
  window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&scrollY<H/2&&animated){cursor=(e.clientX/W-.5)*2;queue()}},{passive:true});
  // Navigation and keyboard users can bypass the scroll sequence.
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
