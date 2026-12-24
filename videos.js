@@ -619,5 +619,23 @@ const videos = [
     "duration": "3:08",
     "portrait": true,
     "shares": 0
+  },
+  {
+    "id": 35,
+    "key": "7638973400274341128",
+    "platform": "TikTok",
+    "url": "https://www.tiktok.com/@ngoo_hung/video/7638973400274341128",
+    "account": "@ngoo_hung",
+    "roles": [],
+    "voice": null,
+    "views": 20700,
+    "likes": 483,
+    "measuredAt": "2026-12-24",
+    "title": "Quick Share từ Samsung sang iPhone nhanh đến đâu?",
+    "format": "Thử nghiệm thực tế",
+    "summary": "Mình thử gửi tệp hai chiều giữa Samsung và các đời iPhone từ 13 đến 16. Gửi 40 ảnh mất gần 30 giây. Với một video gần 500 MB, mình phải đợi hơn 2 phút.",
+    "duration": "2:38",
+    "portrait": true,
+    "shares": 66
   }
 ];
