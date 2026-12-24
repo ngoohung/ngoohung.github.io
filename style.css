@@ -643,3 +643,9 @@ html.use-pointer,html.use-pointer body,html.use-pointer body *:not(iframe,video,
 }
 .filmHeading{margin-top:48px;max-width:950px;text-wrap:balance}
 @media(max-width:740px){.filmHeading{font-size:28px}.secondRow h5{font-size:14px}}
+
+/* Keep both platform names inside the smallest phone posters. */
+.multiChannel{white-space:nowrap}
+@media(max-width:365px){
+ .multiChannel{font-size:9px;left:5px;top:6px;padding:3px 5px}
+}

@@ -16,12 +16,15 @@ const asset=path=>window.EMBEDDED?.[path]||path;
 const findVideo=id=>videos.find(v=>v.id===Number(id));
 const poster=v=>asset('posters/'+(v.posterId||v.id)+'.webp');
 const number=n=>n==null?'—':n.toLocaleString('vi-VN');
-const allIds=videos.map(v=>v.id);
+// #24 stays available for YouTube playback and existing links to the summer school film.
+const allIds=videos.filter(v=>v.id!==24).map(v=>v.id);
+const hasOwnVoice=v=>v.voice==='Giọng thật của Hưng'||v.voice==='Hưng lồng tiếng';
+const voiceIds=allIds.filter(id=>hasOwnVoice(findVideo(id)));
 const params=new URLSearchParams(location.search), role=params.get('role');
 const settings={
- creator:{first:[19,2,23,21,11]},
+ creator:{first:[6,2,23,21,11]},
  koc:{first:[14,7,20,12,2],lede:'Mình làm video trải nghiệm từ bữa cơm gần trường, lần thử kính VR đến cách dùng điểm ở siêu thị. Trên Bắp PPT, mình còn trực tiếp giới thiệu các mẫu slide do mình thiết kế.',hint:'Mời bạn xem mình thử món ăn, hướng dẫn đổi điểm tích lũy, giới thiệu sản phẩm số và chia sẻ trải nghiệm tại sự kiện.'},
- vj:{first:[2,30,19,22,20],lede:'Mình tự thu giọng cho các video hướng dẫn đi sự kiện, lồng tiếng cho phim sinh viên và xuất hiện trong các video hướng dẫn PowerPoint trên Bắp PPT.',hint:'Hai video đầu có giọng mình kể và lồng tiếng. Ba video Bắp PPT cho bạn xem cách mình xuất hiện trong khung hình.'}
+ vj:{first:[2,30,6,22,20],lede:'Mình tự thu giọng cho các video hướng dẫn đi sự kiện, lồng tiếng cho phim sinh viên và xuất hiện trong các video hướng dẫn PowerPoint trên Bắp PPT.',hint:'Mình dẫn người xem đi triển lãm, hướng dẫn check-in concert, lồng tiếng cho phim sinh viên và giới thiệu hai trò chơi trên PowerPoint.'}
 };
 const cfg=settings[role==='kol'?'koc':['vj','koc'].includes(role)?role:'creator'];
 if(cfg.lede){$('#lede').textContent=cfg.lede;$('#hint').textContent=cfg.hint}
@@ -42,24 +45,27 @@ function editions(v){
 const groups=[
  ['Nổi bật',cfg.first],['Tất cả',[...new Set([...cfg.first,7,22,12,30,20,11,27,1,15,28,...allIds])]],
  ['Công nghệ',[21,19,10,33,35,32,22,12,34]],['Trải nghiệm',[2,7,12,14,15,13,11,8,5,6,10,4,9,28,31]],
- ['Bắp PPT',[19,20,21,22]],['Sinh viên',[1,3,9,14,15,16,17,18,23,24,25,26,27,29,30]],
- ['Giọng thật',[2,30]],['Quay và dựng phim',[29,27,30,25,26]],['YouTube',[27,29,30,31,24,25,26,28,8,6,10]]
+ ['Bắp PPT',[19,20,21,22]],['Sinh viên',[1,3,9,14,15,16,17,18,23,25,26,27,29,30]],
+ ['Giọng thật',voiceIds],['Quay và dựng phim',[29,27,30,25,26]],['YouTube',[27,29,30,31,24,25,26,28,8,6,10]]
 ];
 const youtubeGroup=groups.findIndex(([title])=>title==='YouTube');
 const techGroup=groups.findIndex(([title])=>title==='Công nghệ');
+const voiceGroup=groups.findIndex(([title])=>title==='Giọng thật');
 const channel=params.get('channel');
-let group=channel==='youtube'?youtubeGroup:channel==='tech'?techGroup:0;
+let group=channel==='youtube'?youtubeGroup:channel==='tech'?techGroup:channel==='voice'?voiceGroup:0;
 function stats(v){
  const type=v.platform==='Facebook'?'cảm xúc':'lượt thích';
  return `<span class="metrics"><span title="Lượt xem">${icon('eye')}${v.approx?'≈':''}${number(v.views)}<span class="sr"> lượt xem</span></span><span title="${type}">${icon('heart')}${number(v.likes)}<span class="sr"> ${type}</span></span></span>`;
 }
 function card(v){
- const isvoice=v.id===2||v.id===30;
+ const isvoice=hasOwnVoice(v);
+ const platforms=editions(findVideo(v.id===24?23:v.id)).map(item=>item.platform);
+ if(shorts[v.id])platforms.reverse();
  return `<button class="card" data-play="${v.id}" aria-haspopup="dialog">
   <span class="poster ${v.portrait?'':'wide'}">
    ${!v.portrait?`<img class="blur" alt="" loading="lazy" src="${poster(v)}">`:''}
    <img class="cover ${v.id===24?'shorts':''}" loading="lazy" alt="" src="${poster(v)}">
-   <span class="channel">${v.platform}</span>
+   <span class="channel${platforms.length>1?' multiChannel':''}">${platforms.join(' | ')}</span>
    <span class="play">${icon('play')}</span>
    ${v.duration?`<span class="duration">${v.duration}</span>`:''}
   </span>
@@ -182,9 +188,9 @@ function renderGrid(){
  grid.classList.toggle('ytGrid',group===youtubeGroup);grid.innerHTML=list.map(card).join('');
  $('#hint').textContent=group===0?spotlight:
   group===techGroup?'Mình hướng dẫn cách tạo slide bằng Claude, làm trò chơi trên PowerPoint và quay concert bằng điện thoại. Mình cũng thử các tính năng mới trên Galaxy S25, từ chỉnh ảnh đến chia sẻ tệp với iPhone.':
-  group===youtubeGroup?'Ở đây có những video mình quay cùng khoa, vlog đi Pù Luông và ba video ngắn chia sẻ kinh nghiệm đi concert Lời thề non sông.':name==='Giọng thật'?'Video triển lãm là lời kể của mình. Trong phim tổng kết của khoa, mình viết kịch bản, tự thu giọng và dựng phim.':'Chọn ảnh bìa để xem video và đọc thêm về cách mình thực hiện. Bạn cũng có thể sắp xếp theo lượt xem hoặc lượt thích.';
+  group===youtubeGroup?'Ở đây có những video mình quay cùng khoa, vlog đi Pù Luông và ba video ngắn chia sẻ kinh nghiệm đi concert Lời thề non sông.':group===voiceGroup?'Đây là những video có giọng thật của mình. Bạn có thể nghe mình hướng dẫn làm slide, kể chuyện đi concert, trò chuyện cùng các bạn sinh viên và lồng tiếng cho phim tổng kết của khoa.':'Chọn ảnh bìa để xem video và đọc thêm về cách mình thực hiện. Bạn cũng có thể sắp xếp theo lượt xem hoặc lượt thích.';
  $('#notice').textContent=name+', '+list.length+' video.';
- more.innerHTML=group===1?'Thu gọn '+icon('up'):'Xem tất cả '+videos.length+' video '+icon('down');
+ more.innerHTML=group===1?'Thu gọn '+icon('up'):'Xem tất cả '+allIds.length+' video '+icon('down');
  const times=list.map(v=>v.measuredAt).filter(Boolean).sort(),date=times.at(-1)?.split('-').reverse().join('/');
  $('#metricNote').innerHTML=icon('eye')+' Lượt xem '+icon('heart')+' Lượt thích hoặc cảm xúc trên Facebook · '+(videos.some(v=>v.views==null||v.likes==null)?'Dấu “—” là số liệu chưa có. ':'')+(times[0]===times.at(-1)?'Ghi nhận '+date:'Xem ngày ghi nhận ở từng video');
 }
