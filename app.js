@@ -40,12 +40,15 @@ function editions(v){
   measuredAt:'2026-12-23',url:'https://youtube.com/shorts/'+key,duration:null},v]
 }
 const groups=[
- ['Nổi bật',cfg.first],['Tất cả',[...new Set([...cfg.first,7,22,12,30,20,11,27,1,15,28,...allIds])]],['Trải nghiệm',[2,7,12,14,15,13,11,8,5,6,10,4,9,28,31]],
+ ['Nổi bật',cfg.first],['Tất cả',[...new Set([...cfg.first,7,22,12,30,20,11,27,1,15,28,...allIds])]],
+ ['Công nghệ',[21,19,10,32,33,22,20,12,34]],['Trải nghiệm',[2,7,12,14,15,13,11,8,5,6,10,4,9,28,31]],
  ['Bắp PPT',[19,20,21,22]],['Sinh viên',[1,3,9,14,15,16,17,18,23,24,25,26,27,29,30]],
  ['Giọng thật',[2,30]],['Quay và dựng phim',[29,27,30,25,26]],['YouTube',[27,29,30,31,24,25,26,28,8,6,10]]
 ];
 const youtubeGroup=groups.findIndex(([title])=>title==='YouTube');
-let group=params.get('channel')==='youtube'?youtubeGroup:0;
+const techGroup=groups.findIndex(([title])=>title==='Công nghệ');
+const channel=params.get('channel');
+let group=channel==='youtube'?youtubeGroup:channel==='tech'?techGroup:0;
 function stats(v){
  const type=v.platform==='Facebook'?'cảm xúc':'lượt thích';
  return `<span class="metrics"><span title="Lượt xem">${icon('eye')}${v.approx?'≈':''}${number(v.views)}<span class="sr"> lượt xem</span></span><span title="${type}">${icon('heart')}${number(v.likes)}<span class="sr"> ${type}</span></span></span>`;
@@ -177,9 +180,11 @@ function renderGrid(){
  if(key!=='default') list.sort((a,b)=>(b[key]??-1)-(a[key]??-1));
  $$('.tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',group===n));
  grid.classList.toggle('ytGrid',group===youtubeGroup);grid.innerHTML=list.map(card).join('');
- $('#hint').textContent=group===0?spotlight:group===youtubeGroup?'Ở đây có những video mình quay cùng khoa, vlog đi Pù Luông và ba video ngắn chia sẻ kinh nghiệm đi concert Lời thề non sông.':group===5?'Video triển lãm là lời kể của mình. Trong phim tổng kết của khoa, mình viết kịch bản, tự thu giọng và dựng phim.':'Chọn ảnh bìa để xem video và đọc thêm về cách mình thực hiện. Bạn cũng có thể sắp xếp theo lượt xem hoặc lượt thích.';
+ $('#hint').textContent=group===0?spotlight:
+  group===techGroup?'Mình hướng dẫn cách tạo slide bằng Claude, làm trò chơi trên PowerPoint và quay concert bằng điện thoại. Mình cũng thử các tính năng mới trên Galaxy S25, từ chỉnh ảnh đến chia sẻ tệp với iPhone.':
+  group===youtubeGroup?'Ở đây có những video mình quay cùng khoa, vlog đi Pù Luông và ba video ngắn chia sẻ kinh nghiệm đi concert Lời thề non sông.':name==='Giọng thật'?'Video triển lãm là lời kể của mình. Trong phim tổng kết của khoa, mình viết kịch bản, tự thu giọng và dựng phim.':'Chọn ảnh bìa để xem video và đọc thêm về cách mình thực hiện. Bạn cũng có thể sắp xếp theo lượt xem hoặc lượt thích.';
  $('#notice').textContent=name+', '+list.length+' video.';
- more.innerHTML=group===1?'Thu gọn '+icon('up'):'Xem tất cả 31 video '+icon('down');
+ more.innerHTML=group===1?'Thu gọn '+icon('up'):'Xem tất cả '+videos.length+' video '+icon('down');
  const times=list.map(v=>v.measuredAt).filter(Boolean).sort(),date=times.at(-1)?.split('-').reverse().join('/');
  $('#metricNote').innerHTML=icon('eye')+' Lượt xem '+icon('heart')+' Lượt thích hoặc cảm xúc trên Facebook · '+(videos.some(v=>v.views==null||v.likes==null)?'Dấu “—” là số liệu chưa có. ':'')+(times[0]===times.at(-1)?'Ghi nhận '+date:'Xem ngày ghi nhận ở từng video');
 }
